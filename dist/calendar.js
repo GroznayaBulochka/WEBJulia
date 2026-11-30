@@ -132,10 +132,11 @@ async function showChapter(day, button) {
   const chapter = storyChapters[day - 1];
   document.getElementById("chapter-number").textContent = "Rozdział " + day;
   document.getElementById("chapter-title").textContent = chapter.title;
-  document.getElementById("chapter-text").replaceChildren(...chapter.paragraphs.map(text => {
+  const scenes = chapterPhotos.filter(photo => photo.day === day);
+  document.getElementById("chapter-text").replaceChildren(...chapter.paragraphs.flatMap((text, index) => {
     const paragraph = document.createElement("p");
     paragraph.textContent = text;
-    return paragraph;
+    return [paragraph, ...scenes.filter(photo => photo.after === index + 1).map(makeStoryPhoto)];
   }));
   document.getElementById("reader-motif").src = artFor(day);
   document.getElementById("folio").textContent = String(day);

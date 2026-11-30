@@ -5,15 +5,15 @@ const storyChapters = [
     "title": "Królowa, która cerowała smoki",
     "paragraphs": [
       "Dawno temu, za Wisłą dla jednych, a przed Wisłą dla drugich, stało piernikowe miasto Toruń. Rządziła nim królowa Julia. Kto szukał jej wieczorem w sali tronowej, ten zwykle zastawał na tronie kłębek. Sama królowa siedziała przy piecu i dorabiała szydełkiem skrzydło smokowi, którego jakieś dziecko tak mocno przytuliło, że puścił szew.",
-      "Pewnego wieczoru Julia zajrzała do magicznego zwierciadła. Po drugiej stronie Dusia otwierała małe drzwiczki w adwentowym pudle. Pyk! Pod siódemką czekał podarek. Królowa przysunęła nos do szkła. Takie drzwiczki mogłaby otwierać przez cały grudzień. Tylko skąd obcy wytwórca pudeł miał wiedzieć, co rozśmieszy ją akurat siódmego?",
-      "Przywołała dwoje przyjaciół. Łuczniczka, której również było na imię Julia, zjawiła się z jednym warkoczem zaplecionym, a drugim w połowie. Złodziej Władek wszedł zwyczajnie drzwiami. Uważał, że odrobina nieprzewidywalności służy reputacji.",
+      "Pewnego listopadowego wieczoru Julia zajrzała do magicznego zwierciadła i odnalazła obraz zachowany z poprzednich świąt. Dusia otwierała na nim małe drzwiczki w adwentowym pudle. Pyk! Pod siódemką czekał podarek. Królowa przysunęła nos do szkła. Takie drzwiczki mogłaby otwierać przez cały nadchodzący grudzień. Tylko skąd obcy wytwórca pudeł miał wiedzieć, co rozśmieszy ją akurat siódmego?",
+      "Przywołała dwoje najlepszych przyjaciół. Łuczniczka, której również było na imię Julia, zjawiła się z jednym warkoczem zaplecionym, a drugim w połowie. Złodziej Władysław, zwany przez przyjaciół Władkiem, wszedł zwyczajnie drzwiami. Uważał, że odrobina nieprzewidywalności służy reputacji. Łuczniczka i Władek od dawna byli najlepszymi przyjaciółmi. Wraz z królową tworzyli zgraną paczkę, gotową pomagać sobie w każdej przygodzie.",
       "— Zrobicie mi prezentownik? Taki, po którym od razu poznam, że jest od was?"
     ]
   },
   {
     "title": "Warunki zapisane na odwrocie",
     "paragraphs": [
-      "— Zrobimy — powiedzieli oboje tak prędko, że królowej nie zdążyło jeszcze opaść pytające uniesienie brwi. Wyjęła sakiewkę. Monety miały wystarczyć na dwadzieścia trzy niespodzianki. Ostatnie okienko przyjaciele poprosili zostawić sobie. Władek powiedział to z wielką pewnością, a potem pod stołem kopnął Łuczniczkę w but. Pomysłu nie miał żadnego.",
+      "— Zrobimy — powiedzieli oboje tak prędko, że królowa nie zdążyła jeszcze opuścić pytająco uniesionych brwi. Wyjęła sakiewkę. Monety miały wystarczyć na dwadzieścia trzy niespodzianki. Ostatnie okienko przyjaciele poprosili zostawić sobie. Władek powiedział to z wielką pewnością, a potem pod stołem trącił Łuczniczkę w but. Pomysłu nie miał żadnego.",
       "Królowa wyliczyła życzenia na palcach. Żadnego jedzenia, kosmetyków ani kupnych książek. Z biżuterii ucieszyłaby ją chyba taka, jaką dziewczynka ze wsi zrobi sobie sama z tego, co znajdzie po drodze. Łuczniczka odwróciła listę i zapisała ten wyjątek najmniejszymi literami, jakie umiała stawiać.",
       "Na koniec Julia obwiązała sakiewkę czerwoną nitką od smoczego skrzydła. Nitka była zwyczajna. Królowa spróbowała przegryźć ją zębami, nie dała rady i musiała poszukać nożyczek. Później oboje powiernicy wielokrotnie przysięgali, że właśnie tak było na początku."
     ]
@@ -21,8 +21,8 @@ const storyChapters = [
   {
     "title": "Domek z krzywym oknem",
     "paragraphs": [
-      "Na stole Władka piętrzyły się kartony. Jeden miał na boku kieliszek ostrzegający przed stłuczeniem, drugi pamiętał buty, a trzeciemu podczas otwierania ktoś wyrwał z boku ząbek tektury. Władek obrócił ten trzeci do światła. Nagle Łuczniczka zobaczyła dach, komin i krzywe okienko na poddaszu.",
-      "— Tam bym mieszkała — zdecydowała.",
+      "Na pierwsze spotkanie robocze Łuczniczka przyszła do Władka. Na jego stole piętrzyły się kartony. Jeden miał na boku kieliszek ostrzegający przed stłuczeniem, drugi pamiętał buty, a trzeciemu podczas otwierania ktoś wyrwał z boku ząbek tektury. Władek obrócił ten trzeci do światła. Nagle Łuczniczka zobaczyła dach, komin i krzywe okienko na poddaszu.",
+      "— To będzie najładniejszy domek w kalendarzu Julki — zdecydowała.",
       "Rozrysowali wieś o dwudziestu czterech oknach. Na pierwsze dwadzieścia trzy mieli już listę pomysłów. Na ostatnim Władek ołówkiem dorysował firankę. Jeden trudno dostępny skarb znaleźli na targu Vinted, gdzie rzeczy zmieniały właścicieli, a fotografie miały tę cudowną właściwość, że nie pokazywały rozmiaru paczki. Po złożeniu zamówienia spojrzeli na najmniejsze pudełko. Potem na siebie. Przełożyli skarb do większego domku. Na razie ołówkiem.",
       "Gdy Łuczniczka zbierała się do wyjścia, w krzywym oknie mignęło coś ciepłego. Obejrzała się. Za dziurką stał kubek herbaty, a za kubkiem lampa. To jej w zupełności wystarczyło jako wyjaśnienie. W tamten wieczór."
     ]
@@ -34,7 +34,7 @@ const storyChapters = [
       "O północy filiżanki dawno już wystygły. Władek odszukał pod stołem drugi but, Łuczniczka zarzuciła płaszcz. Wtedy Julia, wciąż otulona kocem, podniosła zwierciadło i powiedziała dwa najpotężniejsze słowa, jakie padły tamtej zimy.",
       "— Jeszcze jeden?",
       "„Karate Kid” zaczął się niewinnie. Wkrótce Władek stał na jednej nodze, dowodząc, że doskonale utrzyma równowagę, jeśli podłoga przestanie się chwiać. Łuczniczka zwijała się ze śmiechu. Nawet zegar spóźnił się z wybiciem godziny, ponieważ chciał zobaczyć zakończenie.",
-      "Rankiem przykryli głowy poduszkami dokładnie w chwili, gdy powinni byli wychodzić po prezenty. Na liście wypraw Łuczniczka napisała potem „pokonani przez karate”. Władek dopisał pod spodem „rewanż za tydzień”."
+      "Po seansie każde wróciło do siebie. Rankiem Łuczniczka wyłączyła budzik i schowała głowę pod poduszką. Władek we własnym pokoju zrobił dokładnie to samo. Planowana wyprawa po prezenty przepadła. Na liście wypraw Łuczniczka napisała potem „pokonani przez karate”. Przy następnym spotkaniu Władek dopisał pod spodem „rewanż za tydzień”."
     ]
   },
   {
@@ -42,7 +42,7 @@ const storyChapters = [
     "paragraphs": [
       "Tydzień później przed Władkiem leżało pismo w sprawie paszportu. Musiał stawić się w Gdańsku. Obok leżała lista zakupów. Przez chwilę patrzył to na jedno, to na drugie, aż wreszcie złożył kartki razem i przebił je jedną szpilką.",
       "— Skoro nie mogę pójść z tobą na zakupy w Toruniu, pójdziesz ze mną w Gdańsku?",
-      "Królowa wyjechała do rodziny na wschód od Wisły. Wymknęli się więc o świcie bez ceremonii, bez fanfar i bez śniadania godnego wyprawy. Ich żelazny rumak miał na szyi zieloną lampę. Zamiast owsa jadał odległości między stacjami. W środku było ciepło. Umówili się, że prześpią drogę.",
+      "Królowa wyjechała do rodziny na wschód od Wisły. Łuczniczka i Władek umówili się więc o świcie na dworcu. Każde dotarło tam ze swojego domu, bez fanfar i bez śniadania godnego wyprawy. Ich żelazny rumak miał na szyi zieloną lampę. Zamiast owsa jadał odległości między stacjami. W środku było ciepło. Umówili się, że prześpią drogę.",
       "— Śpisz? — spytał po kwadransie Władek.",
       "— Spałam, dopóki nie zapytałeś. A ty?",
       "Zasypianie zarzucili za pierwszą stacją. Za drugą zaparowało okno. Łuczniczka narysowała w parze krzywy domek i trzy twarze wyglądające zza firanki. Najmniejszej dorysowała koronę. Zanim szkło wyschło, wpadł jej do głowy pewien pomysł."
@@ -71,12 +71,12 @@ const storyChapters = [
   {
     "title": "Tablica, która liczyła po swojemu",
     "paragraphs": [
-      "Tablica wywołała dwunastkę, potem trzydziestkę czwórkę. Człowiek z siedemnastką wstał z nadzieją i znów usiadł. Łuczniczka nachyliła się do Władka.",
+      "Tablica wywołała dwunastkę, potem trzydziestkę czwórkę. Władek zerknął na swoją siedemnastkę i westchnął. Łuczniczka nachyliła się ku przyjacielowi, żeby w urzędowym gwarze usłyszał jej najnowszą teorię.",
       "— Ona lubi cyfry, które siedzą obok siebie. Jeden z dwójką, trzy z czwórką. Nasze chyba się pokłóciły.",
       "Teorię nazwali korupcją numerkową. Rozbawiła ich na całe dwie minuty. Potem czas znów zaczął kapać tak powoli, jak śnieg topniejący z jednego buta. Łuczniczka zdążyła poszukać toalety, odnaleźć tę z szerokimi drzwiami i wrócić. Władek wciąż siedział tak samo, z palcem wciśniętym w środek papierka.",
       "Kiedy wreszcie wyświetlił się ich numer, oboje zerwali się na nogi. Za biurkiem czekało zwyczajne krzesło. Urzędowa sprawa, która od rana ważyła tyle co worek kamieni, zmieściła się w kilku pytaniach i odpowiedziach. Po wszystkim Władek złożył numerek na czworo.",
       "— Na co ci to? — spytała Łuczniczka.",
-      "— Będzie dywanik pod drzwi do naszego krzywego domku. Niech sobie ta siedemnastka wreszcie gdzieś spokojnie poleży."
+      "— Będzie dywanik pod drzwi do kartonowego domku dla królowej. Niech sobie ta siedemnastka wreszcie gdzieś spokojnie poleży."
     ]
   },
   {
@@ -124,14 +124,14 @@ const storyChapters = [
       "Po jednym przystanku wysiedli. Ruchome schody niosły ich ku górze tak długo, że Władek zdążył wymyślić, co zamówi na kolację, zmienić zdanie, a potem wrócić do pierwszego pomysłu. U szczytu uderzył w nich wiatr. Przed nimi lśniły tory. Dalej nie prowadziło już żadne przejście.",
       "Łuczniczka powoli odwróciła się w stronę schodów.",
       "— Ani słowa o drzwiach.",
-      "Wrócili do tunelu i wybrali inne wyjście. Tym razem wyszli przy pomniku dzieci z walizkami. Przy najmniejszej postaci przystanęli. Kamienna dłoń obejmowała rączkę bagażu. Władek postawił na chwilę swoją wielką, szeleszczącą torbę na ziemi. Dobrze było móc ją tak po prostu odłożyć i wiedzieć, że wieczorem wróci się do domu.",
+      "Wrócili do tunelu i wybrali inne wyjście. Tym razem wyszli przy pomniku dzieci z walizkami. Przy najmniejszej postaci przystanęli. Dłoń z brązu obejmowała rączkę bagażu. Władek postawił na chwilę swoją wielką, szeleszczącą torbę na ziemi. Dobrze było móc ją tak po prostu odłożyć i wiedzieć, że wieczorem każde z nich wróci do swojego domu.",
       "Zrobili pamiątkowe zdjęcie i przez kawałek szli w milczeniu. Dopiero gdy zza rogu ukazał się znajomy czerwony szyld, Łuczniczka poczuła, jak bardzo jest głodna. Władek, który przez całą drogę miał gotowe zamówienie, stanął przed menu i zapytał, co właściwie będą jeść."
     ]
   },
   {
     "title": "Gospoda pod Czerwonym Szyldem",
     "paragraphs": [
-      "W gdańskiej gospodzie o trzech runach KFC zamówienie pojawiło się niemal szybciej od nich. Znaleźli stolik, przysunęli do siebie krzesła i ugryźli. Władek żuł przez dłuższą chwilę.",
+      "W gdańskiej gospodzie o trzech runach KFC zamówienie pojawiło się niemal szybciej od nich. Znaleźli stolik, usiedli naprzeciwko siebie i zabrali się do jedzenia. Władek żuł pierwszy kęs przez dłuższą chwilę.",
       "— Gdyby trzeba było naprawić któryś z kartonów — powiedział wreszcie — mamy materiał.",
       "Łuczniczka próbowała popić swoją część herbatą z kulkami. Słomka natrafiła na lód. Przesunęła ją w lewo. Tam mieszkał drugi lód, prawdopodobnie z rodziną. Zaledwie kilka kropli słodkiego napoju podzieliła sprawiedliwie między siebie i Władka.",
       "Wtedy do stolika podszedł człowiek i poprosił o pieniądze. Władek miał w kieszeni królewską resztę, rozliczoną niemal do grosza. Powiedział mu to po cichu. Gdy mężczyzna po pewnym czasie podszedł znowu, odpowiedział mu równie spokojnie. Przez chwilę po tej rozmowie siedzieli oboje cicho. Za szybą ludzie mijali się z paczkami, każdy w swoją stronę.",
@@ -154,7 +154,7 @@ const storyChapters = [
       "Konduktorka obejrzała bilety, ich obozowisko i Łuczniczkę, która usilnie próbowała wyglądać jak pasażerka właśnie przechodząca do innego wagonu.",
       "— Wygodnie wam tu chociaż?",
       "Łuczniczka mogłaby ją za to „wam” uściskać. Konduktorka poczekała, aż oboje pozbierają bilety, i poszła dalej. Ktoś po drodze pochwalił ich pomysłowość. Władek odkrył haczyk na kurtkę. Apartament nagle zyskał garderobę.",
-      "Wypróbowali wszystkie pozycje, łącznie z taką, po której należało sobie nawzajem pomóc wstać. Ostatecznie usiedli na podłodze obok siebie. Koła wystukiwały równy takt, za szklanymi drzwiami przesuwały się cudze kolana. Rozmawiali o tym, co królowa powie na prezenty, i o rzeczach, których Łuczniczka postanowiła później nie zapisywać, bo dobrze jest mieć choć kawałek rozmowy tylko dla dwojga.",
+      "Wypróbowali chyba wszystkie sposoby siedzenia na niewygodnej podłodze, a przy wstawaniu podawali sobie pomocną dłoń. W końcu oparli plecaki o ścianę i usiedli obok. Koła wystukiwały równy takt, za szklanymi drzwiami przesuwały się cudze kolana. Przyjaciele wspominali uczelniane przygody, żartowali z własnych pomyłek i układali relację dla Julki. Łuczniczka zapowiedziała, że rozdział o zwycięstwie nad dworcowymi schodami będzie musiał być wyjątkowo krótki.",
       "— Co byś tu jeszcze urządziła? — spytał Władek.",
       "— Trzecie miejsce. Julka by nam nigdy nie uwierzyła, żeśmy jechali jak państwo.",
       "Przesunął torbę o szerokość dłoni. Aż do Bydgoszczy zostawili między sobą ten nieduży kawałek wolnej podłogi."
@@ -164,18 +164,18 @@ const storyChapters = [
     "title": "Podejrzana cisza w Toruniu",
     "paragraphs": [
       "W Bydgoszczy pociąg wypuścił z siebie tylu podróżnych, że nagle mieli do wyboru całe rzędy foteli. Po apartamencie z garderobą zwykłe siedzenie wydało im się niewiarygodnie miękkie. Do Torunia grali we flagi. Łuczniczka oskarżyła Władka, że zna odpowiedź, zanim ona w ogóle ustali, w którą stronę biegną paski.",
-      "Autobus miał być za pół godziny. Zamówili więc prywatną karocę zwaną Uberem. Dopiero pod dachem rozprostowali palce, którym uchwyty toreb zdążyły nadać całkiem nowy kształt, i zajrzeli do zwierciadeł. Czekała tam wiadomość od królowej. Od rana ani słowa od żadnego z nich. Wszystko dobrze?",
-      "Łuczniczka napisała „Byliśmy w Gdańsku”, po czym skasowała Gdańsk. Władek napisał „Mamy wszystko”, po czym uświadomił sobie, że królowa zaraz zapyta co. W końcu odpowiedzieli, że są już w domu i że bardzo chętnie się z nią zobaczą.",
+      "Autobus miał być za pół godziny. Zamówili więc prywatną karocę zwaną Uberem, która rozwiozła ich do osobnych domów. Dopiero u siebie rozprostowali palce, którym uchwyty toreb zdążyły nadać całkiem nowy kształt, i zajrzeli do zwierciadeł. Czekała tam wiadomość od królowej. Od rana ani słowa od żadnego z nich. Wszystko dobrze?",
+      "Łuczniczka napisała „Byliśmy w Gdańsku”, po czym skasowała Gdańsk. Władek napisał „Mamy wszystko”, po czym uświadomił sobie, że królowa zaraz zapyta co. W końcu każde ze swojego domu odpisało na wspólnej grupie, że szczęśliwie wróciło i chętnie spotka się z Julką.",
       "Po drugiej stronie Wisły Julia przyjrzała się obu niemal równoczesnym odpowiedziom. Odłożyła robótkę. Kiedy tych dwoje miało czyste sumienie, odpisywali w odstępie co najmniej trzech godzin."
     ]
   },
   {
     "title": "Myszka, która pilnowała bramy",
     "paragraphs": [
-      "Kilka dni później Władek wrócił z pracy i zastał na stole swoją wioskę jeszcze w stanie płaskim. Podwinął rękawy. Łuczniczka zginała pudełeczka, on przycinał papier na dachy. Przygotowali małe próbki zapachów do pachnących wnętrz. Na poddaszu jednego z domków ułożyli dywanik z urzędowego numerka. Pasował idealnie.",
+      "Kilka dni później, po pracy, Władek umówił się z Łuczniczką na kolejne przygotowania w akademiku. Przyszła jako gość z torbą papieru i nożyczkami. Na stole rozłożyli kartonową wioskę i odzyskali czerwoną nitkę, którą wcześniej związali torbę z zakupami. Łuczniczka zginała pudełeczka, Władek przycinał papier na dachy. Kilkoma kroplami zapachu skropili ozdobny papier. Królowa miała dostać pachnącą wioskę, a jej lista podarunków nadal obejmowała same wybrane dla niej drobiazgi. Na poddaszu jednego z domków ułożyli dywanik z urzędowego numerka. Pasował idealnie.",
       "O dwudziestej trzeciej wieża akademika miała zamknąć bramy dla gości. Taśma klejąca właśnie uciekła pod szafkę, a Łuczniczka miała na każdym palcu po kawałku papieru, którego pod żadnym pozorem nie wolno było puścić. Na szczęście bramy pilnowała pani o łagodnych oczach i tak cichym kroku, że nazwali ją między sobą Portierkową Myszką.",
       "— Skończcie ten dach — powiedziała. — Przecież będzie im padać do środka.",
-      "W podzięce Władek przyniósł jej egzotyczny owoc. Pani położyła go na biurku obok pęku kluczy. Gdy wychodzili, zadarła głowę znad krzyżówki.",
+      "W podzięce Władek przyniósł portierce egzotyczny owoc. Pani położyła go na biurku obok pęku kluczy. Gdy odprowadzał Łuczniczkę do wyjścia, zadarła głowę znad krzyżówki.",
       "— A kto zamieszka na poddaszu?",
       "Oboje otworzyli usta. I oboje, ku własnemu zdziwieniu, nie wiedzieli, co odpowiedzieć."
     ]
@@ -183,7 +183,7 @@ const storyChapters = [
   {
     "title": "Księga, której nie było w sklepie",
     "paragraphs": [
-      "Tamtego wieczoru Łuczniczka umyła włosy, puściła muzykę i usiadła przy biurku w ręczniku zsuwającym się na jedno oko. Na ekranie otworzyła zdjęcie z gdańskiego dworca. W kadrze mieścił się pomnik, kawałek szarego nieba i rękaw Władka. Za nic nie było widać, co powiedział, kiedy drugi raz zaprowadziła go pod zamknięte drzwi. A przecież właśnie z tego Julka śmiałaby się najdłużej.",
+      "Po powrocie do swojego domu Łuczniczka umyła włosy, puściła muzykę i usiadła przy biurku z ręcznikiem na głowie. Jego koniec zsuwał się jej na jedno oko. Na ekranie otworzyła zdjęcie z gdańskiego dworca. W kadrze mieścił się pomnik, kawałek szarego nieba i rękaw Władka. Za nic nie było widać, co powiedział, kiedy drugi raz zaprowadziła go pod zamknięte drzwi. A przecież właśnie z tego Julka śmiałaby się najdłużej.",
       "Wyciągnęła zeszyt. Wreszcie wiedziała, po co zastrzegli sobie ostatni podarek. Królowa nie życzyła sobie książki ze sklepu. Tej nikt by jej zresztą nie sprzedał. Istniała na razie w dwóch głowach, dość mokrym ręczniku i garści niewyraźnych fotografii.",
       "Pierwsze zdanie zajęło jej pół piosenki, drugie prawie cały utwór. Kiedy próbowała uroczyście opisać pociąg, zasypiała nad własnym tekstem. Napisała więc o bucie Władka pod królewskim stołem. Od razu usłyszała śmiech Julki.",
       "Zrobiła zdjęcie pierwszej zapisanej strony. Na jej rogu odbił się mokry kosmyk. Zostawiła ślad. Był to bardzo wierny portret pisarki przy pracy."
@@ -199,9 +199,9 @@ const storyChapters = [
     ]
   },
   {
-    "title": "Dwa końce czerwonej nitki",
+    "title": "Dwie pracownie, jedna misja",
     "paragraphs": [
-      "Nazajutrz podzielili robotę. Władek miał skończyć pudełka, Łuczniczka księgę. Każde zabrało do domu kawałek czerwonej nitki. Władek potrzebował swojego do firanki. Julia położyła swój między stronami jako zakładkę.",
+      "Nazajutrz przyjaciele uzgodnili przez zwierciadła podział pracy. Władek miał skończyć pudełka u siebie, Łuczniczka pisać księgę podczas wizyty u rodziny. Czerwoną nitkę podzielili już przy poprzednim spotkaniu. Władek zostawił sobie odcinek do firanki, a Łuczniczka wsunęła drugi między zapisane strony jako zakładkę.",
       "Pisała przy młodszym kuzynostwie. Jedno dziecko zaglądało jej przez ramię, drugie zbierało z podłogi skrawki i urządzało z nich kolejkę. Kiedy przeczytała głośno ustęp o powrocie do Torunia, mały maszynista przerwał rozkładanie biletów.",
       "— A gdzie siedziała królowa?",
       "— Wtedy akurat jej z nami nie było.",
@@ -214,8 +214,8 @@ const storyChapters = [
     "title": "Ostatnia przymiarka",
     "paragraphs": [
       "Na ostatnie spotkanie Łuczniczka przyniosła zeszyt, małe lusterko i trzy krążki wycięte z korka. Władek czekał z kartonem pod pachą. Pierwszy stołeczek wstawili pod lewą ścianę poddasza. Drugi pod prawą. Trzeci wypadał pośrodku, dokładnie tam, gdzie od spodu odstawał ząbek tektury. Stołeczek się kiwał.",
-      "Przez chwilę spierali się, które z nich wymierzyło coś krzywo. W końcu Władek podłożył pod korek złożony skrawek biletu REGIO. Przestało się kiwać. Dopiero wtedy dostrzegli, jak śmiesznie wygląda cała ta awantura w pokoju mniejszym od pudełka zapałek.",
-      "Na tylnej ścianie umocowali lusterko. Pod podłogą znalazło się miejsce na zapisaną księgę, a na wewnętrznej stronie drzwiczek Łuczniczka skreśliła kilka słów dla królowej. Spytała Władka, czy ich nie ozłocić. Pokręcił głową. Julka szybciej rozpozna ich pismo, jeśli zobaczy również kleks.",
+      "Przez chwilę spierali się, które z nich wymierzyło coś krzywo. W końcu Władek podłożył pod korek złożony skrawek biletu REGIO. Przestało się kiwać. Dopiero wtedy dostrzegli, jak śmiesznie wygląda cała ta awantura o maleńką izbę z trzema stołeczkami dla ich przyjacielskiej drużyny.",
+      "Na tylnej ścianie poddasza umocowali lusterko. Księgę wsunęli do płaskiej skrytki w podstawie dużego kartonu. Od ostatniego okienka prowadziła do niej papierowa strzałka. Na wewnętrznej stronie drzwiczek zapisali kilka słów dla królowej. Łuczniczka spytała Władka, czy ich nie ozłocić. Pokręcił głową. Julka szybciej rozpozna ich pismo, jeśli zobaczy również kleks.",
       "Zgasili lampę i spojrzeli na gotową wioskę. Krzywe okienko nadal było ciemne. Tym razem oboje odsunęli od niego ręce."
     ]
   },
@@ -223,21 +223,21 @@ const storyChapters = [
     "title": "Przesyłka dla Jej Królewskiej Mości",
     "paragraphs": [
       "W przeddzień grudnia nieśli prezentownik przez Toruń. Władek obejmował karton od spodu, Łuczniczka pilnowała kominów. Ludziom, którzy ustępowali im z drogi, ich ładunek musiał przypominać kawałeczek miasta zabrany do naprawy. Na schodach do królowej omal nie stracili jednego dachu. Uratowało go czoło Władka. Do końca wizyty miał nad lewą brwią biały ślad.",
-      "Julia otworzyła drzwi w grubych skarpetkach. Na widok wioski uklękła w progu. Dostrzegła firankę, dywanik i czerwoną nitkę. Poznała ją po supełku z krótkim ogonkiem. Zawsze tak wiązała smocze skrzydła.",
+      "Królowa Julia otworzyła drzwi w grubych skarpetkach. Na widok wioski uklękła w progu. Nad ostatnim okienkiem wystawał koniuszek czerwonej nitki podtrzymującej firankę. Poznała nitkę po zachowanym supełku z krótkim ogonkiem. Zawsze tak wiązała smocze skrzydła. Zawartość domku pozostawała ukryta za drzwiczkami.",
       "— A więc to robiliście, kiedy żadne z was przez cały dzień nie umiało odpisać?",
       "— Odpisaliśmy — przypomniał Władek.",
-      "— Jednocześnie. Właśnie po tym poznałam, że jesteście razem.",
+      "— Jednocześnie. Właśnie po tym poznałam, że znów knujecie jakąś niespodziankę dla mnie.",
       "Pierwszego grudnia królowa otworzyła pierwsze drzwiczki. Przez kolejne poranki wioska oddawała jej po jednym sekrecie. Niekiedy już przy śniadaniu oboje dostawali zdjęcie i trzy wykrzykniki. Tylko o krzywe poddasze Julia ani razu nie zapytała. Wieczorem przed Wigilią postawiła za to obok wioski trzy filiżanki."
     ]
   },
   {
     "title": "Światło na poddaszu",
     "paragraphs": [
-      "W Wigilię, kiedy przyszli, w jednej z trzech filiżanek herbata była już do połowy wypita. Królowa czekała na nich od dobrej chwili. Paznokciem podważyła ostatnie drzwiczki. W środku stały trzy koślawe stołeczki. Nad nimi, przyklejona odrobinę krzywo, widniała prośba napisana dwiema rękami.",
-      "„Julko, przysuń nas do siebie. Brakuje nam jednego zdjęcia”.",
-      "Objęła przyjaciół ramionami. Musieli porządnie ścisnąć głowy, żeby zmieścić się w maleńkim lusterku. Łuczniczka miała na nosie koniec warkocza królowej, a Władek ucho zagięte o dach. Gdy wreszcie wszyscy troje zobaczyli swoje twarze, światło choinki odbiło się od szkła. Krzywe okienko rozjarzyło się aż po samą firankę.",
-      "Spod podłogi Julia wyjęła księgę. Na ostatniej stronie zostało miejsce akurat na tę jedną fotografię. Pod nim przeczytała dedykację.",
-      "„Dla Julki. Dziękujemy Ci za tamtą noc z Karate Kidem, za pytanie, gdzie się podziewamy, i za to, że kiedy przydarza nam się coś śmiesznego, już po drodze układamy, jak Ci to opowiemy. Twoja Łuczniczka i Twój Złodziej”.",
+      "W Wigilię, kiedy przyjaciele przyszli na umówione świąteczne spotkanie, w jednej z trzech filiżanek herbata była już do połowy wypita. Królowa czekała na nich od dobrej chwili. Gdy zdjęli płaszcze, nalała im świeżej herbaty i paznokciem podważyła ostatnie drzwiczki. W środku stały trzy koślawe stołeczki. Nad nimi, przyklejona odrobinę krzywo, widniała prośba zapisana przez oboje powierników.",
+      "„Julko, zaproś całą naszą drużynę do zdjęcia. Brakuje nam jeszcze wspólnej pamiątki”.",
+      "Królowa stanęła między przyjaciółmi. Pochylili się nad kartonową wioską, żeby odnaleźć w lusterku odbicie całej trójki. Łuczniczka próbowała opanować uciekający warkocz, a Władek żartował, że poddasze najwyraźniej zbudowali dla krasnoludków. Gdy wreszcie zobaczyli trzy uśmiechnięte twarze, światło choinki odbiło się od szkła. Krzywe okienko rozjarzyło się aż po samą firankę. Władek uniósł drugie, kieszonkowe zwierciadło i utrwalił tę chwilę na zdjęciu.",
+      "Papierowa strzałka wskazała królowej skrytkę w podstawie kartonu. Wyjęła z niej księgę. Na ostatniej stronie zostało miejsce na zdjęcie, które obiecali wydrukować przy najbliższej okazji. Pod nim przeczytała dedykację.",
+      "„Dla Julki, naszej najlepszej przyjaciółki. Dziękujemy Ci za tamten wieczór z Karate Kidem, za pytanie, gdzie się podziewamy, i za to, że kiedy przydarza nam się coś śmiesznego, już po drodze układamy, jak Ci to opowiemy. Twoi najlepsi przyjaciele, Julia Łuczniczka i Władysław Złodziej”.",
       "— Przeczytacie mi od początku? — spytała.",
       "Władek dolał herbaty. Łuczniczka otworzyła pierwszą stronę. Na toruńskim rynku zegar wybił godzinę, ale tym razem nikt nie sprawdził którą."
     ]

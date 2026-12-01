@@ -30,7 +30,7 @@ const calendarSound = (() => {
   function setTempo(glide = false) {
     cancelAnimationFrame(tempoFrame);
     const from = music.playbackRate;
-    const to = mirror ? 0.5 : 1;
+    const to = mirror ? 0.8 : 1;
     music.defaultPlaybackRate = to;
     if (!glide || music.paused || document.hidden || from === to) {
       music.playbackRate = to;

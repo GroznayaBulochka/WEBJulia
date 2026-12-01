@@ -25,12 +25,12 @@ const calendarSound = (() => {
   let mirror = false;
   let tempoFrame = 0;
   let context;
-  let reverbLevel;
+  let effectsLevel;
 
   function setTempo(glide = false) {
     cancelAnimationFrame(tempoFrame);
     const from = music.playbackRate;
-    const to = mirror ? 0.8 : 1;
+    const to = mirror ? 0.85 : 1;
     music.defaultPlaybackRate = to;
     if (!glide || music.paused || document.hidden || from === to) {
       music.playbackRate = to;
@@ -46,42 +46,96 @@ const calendarSound = (() => {
     tempoFrame = requestAnimationFrame(step);
   }
 
-  function updateReverb() {
-    if (!reverbLevel) return;
-    const gain = reverbLevel.gain;
+  function updateMix() {
+    if (!effectsLevel) return;
+    const gain = effectsLevel.gain;
     gain.cancelScheduledValues(context.currentTime);
     if (!enabled || document.hidden) gain.setValueAtTime(0, context.currentTime);
-    else gain.setTargetAtTime(mirror ? 0.22 : 0, context.currentTime, 0.055);
+    else gain.setTargetAtTime(mirror ? 0.65 : 0, context.currentTime, 0.075);
   }
 
-  function connectReverb() {
-    if (reverbLevel || !mirror || !enabled || document.hidden || context.state !== "running") return;
+  function createMirrorReverb() {
     const reverb = context.createConvolver();
-    const impulse = context.createBuffer(2, Math.ceil(context.sampleRate * 1.6), context.sampleRate);
+    const impulse = context.createBuffer(2, Math.ceil(context.sampleRate * 2.6), context.sampleRate);
     const preDelay = Math.round(context.sampleRate * 0.025);
+    const tailLevel = 1.65 / Math.sqrt(context.sampleRate);
+    const reflections = [[0.17, 0.31], [0.24, 0.39]];
     for (let channel = 0; channel < impulse.numberOfChannels; channel++) {
       const samples = impulse.getChannelData(channel);
       for (let i = preDelay; i < samples.length; i++) {
         const decay = (1 - (i - preDelay) / (samples.length - preDelay)) ** 3;
-        samples[i] = (2 * Math.random() - 1) * decay;
+        samples[i] = (2 * Math.random() - 1) * decay * tailLevel;
       }
+      const [first, second] = reflections[channel];
+      samples[Math.round(first * context.sampleRate)] += 0.47;
+      samples[Math.round(second * context.sampleRate)] += 0.21;
     }
+    reverb.normalize = false;
     reverb.buffer = impulse;
-    const tone = context.createBiquadFilter();
-    tone.type = "lowpass";
-    tone.frequency.value = 4200;
+    return reverb;
+  }
+
+  function connectOctave(input, output) {
+    // A delay shrinking by one sample per sample plays an octave higher.
+    // Crossfade two delay lines so neither reset interrupts a note.
+    const length = Math.round(context.sampleRate * 0.085);
+    const modulation = context.createBuffer(2, length, context.sampleRate);
+    const delayTimes = modulation.getChannelData(0);
+    const levels = modulation.getChannelData(1);
+    for (let i = 0; i < length; i++) {
+      delayTimes[i] = (length - i) / context.sampleRate;
+      levels[i] = Math.sin(Math.PI * i / length) ** 2;
+    }
+    const start = context.currentTime;
+    for (const offset of [0, modulation.duration / 2]) {
+      const control = context.createBufferSource();
+      control.buffer = modulation;
+      control.loop = true;
+      const split = context.createChannelSplitter(2);
+      const delay = context.createDelay(0.1);
+      const voice = context.createGain();
+      delay.delayTime.value = 0;
+      voice.gain.value = 0;
+      control.connect(split);
+      split.connect(delay.delayTime, 0);
+      split.connect(voice.gain, 1);
+      input.connect(delay);
+      delay.connect(voice);
+      voice.connect(output);
+      control.start(start, offset);
+    }
+  }
+
+  function connectEffects() {
+    if (effectsLevel || !mirror || !enabled || document.hidden || context.state !== "running") return;
+    const highpass = context.createBiquadFilter();
+    highpass.type = "highpass";
+    highpass.frequency.value = 520;
+    highpass.Q.value = Math.SQRT1_2;
+    const softenOctave = context.createBiquadFilter();
+    softenOctave.type = "lowpass";
+    softenOctave.frequency.value = 5200;
+    softenOctave.Q.value = Math.SQRT1_2;
+    const shimmer = context.createGain();
+    shimmer.gain.value = 0.4;
     const level = context.createGain();
     level.gain.value = 0;
-    tone.connect(reverb);
+
+    const reverb = createMirrorReverb();
+    connectOctave(highpass, softenOctave);
+    softenOctave.connect(shimmer);
+    shimmer.connect(level);
+    shimmer.connect(reverb);
+    highpass.connect(reverb);
     reverb.connect(level);
     level.connect(context.destination);
 
     // Keep a direct path for the original music alongside the filtered room sound.
     const source = context.createMediaElementSource(music);
     source.connect(context.destination);
-    source.connect(tone);
-    reverbLevel = level;
-    updateReverb();
+    source.connect(highpass);
+    effectsLevel = level;
+    updateMix();
   }
 
   async function prepareEffects() {
@@ -92,8 +146,8 @@ const calendarSound = (() => {
     try {
       if (!context) context = new AudioEngine();
       if (context.state !== "running") await context.resume();
-      connectReverb();
-    } catch { /* Native playback and tempo also work without the optional reverb. */ }
+      connectEffects();
+    } catch { /* Native playback and tempo also work without the optional effects. */ }
   }
 
   function updateControls() {
@@ -110,14 +164,14 @@ const calendarSound = (() => {
     if (!music.getAttribute("src")) music.src = tracks[index];
     setTempo();
     prepareEffects();
-    updateReverb();
+    updateMix();
     try {
       await music.play();
       return current === request && !music.paused && !document.hidden;
     } catch {
       if (current !== request) return false;
       enabled = false;
-      updateReverb();
+      updateMix();
       updateControls();
       return false;
     }
@@ -127,7 +181,7 @@ const calendarSound = (() => {
     request++;
     music.pause();
     setTempo();
-    updateReverb();
+    updateMix();
   }
 
   enterButton.addEventListener("click", async () => {
@@ -173,7 +227,7 @@ const calendarSound = (() => {
       mirror = active;
       setTempo(true);
       if (enabled && !document.hidden) prepareEffects();
-      updateReverb();
+      updateMix();
     },
     openBook(firstVisit) {
       music.volume = .12;

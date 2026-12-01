@@ -166,6 +166,7 @@ function storedEdition() {
 function setEdition(next, save = true) {
   edition = next;
   const isMirror = edition === "mirror";
+  calendarSound.setMirror(isMirror);
   document.documentElement.dataset.edition = edition;
   mirrorButtons.forEach(button => {
     button.setAttribute("aria-pressed", String(isMirror));

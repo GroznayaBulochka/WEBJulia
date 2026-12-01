@@ -1,9 +1,8 @@
 "use strict";
 
-const PREVIEW = true;
 const YEAR = 2026;
 const TOTAL = 24;
-const storagePrefix = "zimowa-biblioteka:" + YEAR + (PREVIEW ? ":podglad:" : ":ksiega:");
+const storagePrefix = "zimowa-biblioteka:" + YEAR + ":ksiega:";
 const polishDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Warsaw", year: "numeric", month: "2-digit", day: "2-digit"
 });
@@ -29,7 +28,6 @@ let revealId = 0;
 let activeAnimations = [];
 
 function availableThrough(now = new Date()) {
-  if (PREVIEW) return TOTAL;
   const [day, month, year] = polishDate.format(now).split("/").map(Number);
   if (year < YEAR || (year === YEAR && month < 12)) return 0;
   if (year > YEAR) return TOTAL;
@@ -172,7 +170,7 @@ function setEdition(next, save = true) {
     button.setAttribute("aria-pressed", String(isMirror));
     button.title = isMirror ? "Wróć do bajki i jej ilustracji" : "Odkryj pierwotną opowieść i prawdziwe zdjęcia";
   });
-  document.getElementById("edition-name").textContent = isMirror ? "Magiczne lustro · Pierwotna opowieść" : "Kalendarz adwentowy 2026 · Podgląd";
+  document.getElementById("edition-name").textContent = isMirror ? "Magiczne lustro · Pierwotna opowieść" : "Kalendarz adwentowy " + YEAR;
   heroDescription.textContent = isMirror
     ? "Tak zaczęła się historia prezentu dla Julki. Otwórz księgę, żeby przeczytać oryginalny tekst i obejrzeć zdjęcia z przygotowań."
     : fairyDescription;

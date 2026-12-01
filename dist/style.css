@@ -212,3 +212,79 @@ header, footer { border-color: #826044 }
 .reader-music { position:absolute; top:17px; right:max(20px,4vw); display:inline-flex; gap:6px; align-items:center; min-height:43px; padding:8px 12px; background:#163927; color:var(--paper); border:1px solid #a5947477; border-radius:5px; font-size:.9375rem }
 @media(max-width:710px) { .sound-label { display:none } nav { gap:10px } .sound-switch.nav-link { min-width:40px } }
 @media(max-width:385px) { #help-open span { display:none } #help-open { min-width:36px } }
+
+.edition b { font-weight:inherit }
+.edition-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px }
+.mirror-switch {
+  display:inline-flex; align-items:center; justify-content:center; gap:.45rem;
+  min-height:45px; padding:.55rem .85rem; border:1px solid #d6bd89; border-radius:5px;
+  background:#102b24ed; color:#ffedc9; font-size:.9375rem; font-weight:600;
+}
+.mirror-switch svg { width:21px; height:21px; flex:none }
+.mirror-switch::after {
+  content:""; width:24px; height:14px; flex:none; box-sizing:border-box;
+  border:1px solid #d6bd8999; border-radius:99px;
+  background:radial-gradient(circle at 6px center,#e8d8b8 0 4px,transparent 4.5px),#192a29;
+}
+.mirror-switch[aria-pressed="true"] { color:#172633; background:#f2deb4; border-color:#fae3b5 }
+.mirror-switch[aria-pressed="true"]::after { background:radial-gradient(circle at 16px center,#fff4d8 0 4px,transparent 4.5px),#30615b; border-color:#31574e }
+.mirror-switch:hover { box-shadow:0 0 0 1px currentColor }
+.reader-toolbar {
+  position:sticky; top:0; z-index:2; display:flex; align-items:center;
+  gap:9px; padding:10px max(16px,4vw); background:#102c23; border-bottom:1px solid #847858;
+}
+.reader-toolbar .reader-return, .reader-toolbar .reader-music { position:static; flex:none }
+.reader-toolbar .reader-return { margin-right:auto }
+.reader-inner { min-height:calc(100% - 66px); padding-top:25px }
+#reader.animating .reader-toolbar { visibility:hidden }
+#read-fairy { margin-top:1.5rem }
+#read-fairy[hidden] { display:none }
+
+/* Original photographs and the paper of a keepsake album on the far side of the mirror. */
+html[data-edition="mirror"] {
+  --mirror-scene:url("assets/photo/photo_32_2026-11-30_21-57-44.jpg");
+  --mirror-night:#10212e; --gold:#e4c28e; --night:var(--mirror-night);
+}
+[data-edition="mirror"] :is(header, footer, .reader-toolbar) { background:#10232b }
+[data-edition="mirror"] :is(.hero, #music-entry, #reader) { background:var(--mirror-night) }
+[data-edition="mirror"] .hero-art {
+  left:30%; background:var(--mirror-scene) center 62% / cover no-repeat;
+}
+[data-edition="mirror"] .hero-art::after {
+  background:linear-gradient(90deg,var(--mirror-night),#10212e9c 25%,#10212e08 67%);
+}
+[data-edition="mirror"] #music-entry { position:relative; isolation:isolate }
+[data-edition="mirror"] #music-entry::before {
+  content:""; position:absolute; inset:0 0 0 30%; z-index:-1;
+  background:linear-gradient(90deg,var(--mirror-night),#10212e78 33%,transparent 80%),var(--mirror-scene) center 54% / cover;
+}
+[data-edition="mirror"] .collection { background:linear-gradient(160deg,#203a46,#162c34 58%,#102329) }
+[data-edition="mirror"] #reader { background:linear-gradient(#10212ebf,#10212ee8),var(--mirror-scene) center / cover }
+[data-edition="mirror"] .reader-inner { background:transparent }
+[data-edition="mirror"] #reader.animating { background:transparent }
+[data-edition="mirror"] .manuscript { background:#f2e7d2; border-color:#b69b70 }
+[data-edition="mirror"] :is(.cover-art, .open-page img, .reader-motif) {
+  object-fit:cover; filter:none; border:2px solid #ecddc4; box-shadow:0 2px 6px #0005;
+}
+[data-edition="mirror"] .cover-art { width:58%; left:24%; transform:rotate(-3deg) }
+[data-edition="mirror"] .open-page img { transform:rotate(-3deg) }
+[data-edition="mirror"] .reader-motif { width:110px; transform:rotate(-2deg) }
+@media(max-width:590px) {
+  .reader-toolbar { gap:5px; padding:8px; flex-wrap:wrap }
+  .reader-toolbar button { min-height:44px; padding:.45rem .55rem; font-size:.86rem }
+  .reader-toolbar .sound-label { display:none }
+  .reader-toolbar .mirror-switch::after { display:none }
+  .reader-inner { padding:18px 12px 28px }
+}
+@media(max-width:520px) {
+  html[data-edition="mirror"] { --mirror-scene:url("assets/photo/photo_24_2026-11-30_21-57-44.jpg") }
+  [data-edition="mirror"] .hero-art { inset:0; background-position:center 55% }
+  [data-edition="mirror"] .hero-art::after {
+    background:linear-gradient(180deg,#0d1e2af5,#10212ed4 34%,#10212e50 65%,transparent);
+  }
+  [data-edition="mirror"] #music-entry::before {
+    inset:0; background:linear-gradient(90deg,#0b192bd9,#0b192b88 66%,#0b192b45),var(--mirror-scene) center 55% / cover;
+  }
+  .edition-actions { gap:8px }
+  .edition-actions .hero-button, .edition-actions .mirror-switch { padding-inline:.7rem }
+}

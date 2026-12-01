@@ -26,7 +26,7 @@ const chapterPhotos = [
   { day: 22, after: 1, caption: "Zapakowane prezenty dla Julki", fairy: "assets/photo/photo_4_2026-11-30_21-57-44.jpg", real: "assets/photo/photo_39_2026-11-30_21-57-45.jpg" }
 ];
 
-function makeStoryPhoto(photo) {
+function makeStoryPhoto(photo, showOriginal = false) {
   const figure = document.createElement("figure");
   figure.className = "story-photo";
   const picture = document.createElement("img");
@@ -51,7 +51,7 @@ function makeStoryPhoto(photo) {
     picture.src = real ? photo.real : photo.fairy;
   }
   toggle.addEventListener("click", () => display(toggle.getAttribute("aria-pressed") !== "true"));
-  display(false);
+  display(showOriginal);
   caption.append(label, status, toggle);
   figure.append(picture, caption);
   return figure;

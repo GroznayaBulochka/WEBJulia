@@ -18,6 +18,12 @@ const notice = document.getElementById("notice");
 const opened = new Set();
 const buttons = [];
 const reveal = reader.querySelector(".reveal");
+const editionKey = "zimowa-biblioteka:edition";
+const mirrorButtons = document.querySelectorAll("[data-mirror]");
+const heroDescription = document.getElementById("hero-description");
+const fairyDescription = heroDescription.textContent;
+let edition = "fairy";
+let readingDay = null;
 let noticeTimer;
 let revealId = 0;
 let activeAnimations = [];
@@ -45,6 +51,12 @@ const frame = '<svg class="frame" viewBox="0 0 128 186" preserveAspectRatio="non
   '<circle cx="55" cy="6.5" r=".9"/><circle cx="73" cy="6.5" r=".9"/></g></svg>';
 
 function artFor(day) {
+  if (edition === "mirror") {
+    const scene = chapterPhotos.find(photo => photo.day === day);
+    if (scene) return scene.real;
+    // For chapters without a photograph, use the wrapped calendar as the cover.
+    return chapterPhotos.find(photo => photo.day === 22).real;
+  }
   return "assets/motif-" + ((day - 1) % 6 + 1) + ".webp";
 }
 
@@ -79,8 +91,9 @@ function refresh() {
   buttons.forEach((button, index) => {
     const day = index + 1;
     const state = opened.has(day) ? "opened" : day <= lastDay ? "available" : "locked";
-    if (button.dataset.state === state) return;
+    if (button.dataset.state === state && button.dataset.edition === edition) return;
     button.dataset.state = state;
+    button.dataset.edition = edition;
     button.className = "volume " + state;
     const label = state === "locked" ? "Zablokowana do " + day + " grudnia" :
       state === "opened" ? "Otwarta księga. Czytaj ponownie" : "Dostępna księga. Otwórz";
@@ -117,6 +130,72 @@ function stopReveal() {
   reader.classList.remove("animating");
 }
 
+function renderChapter(day) {
+  const isMirror = edition === "mirror";
+  const chapter = (isMirror ? mirrorChapters : storyChapters)[day - 1];
+  const date = document.getElementById("chapter-date");
+  date.dateTime = YEAR + "-12-" + String(day).padStart(2,"0");
+  date.textContent = day + " grudnia " + YEAR;
+  document.getElementById("chapter-number").textContent = isMirror ? "Pierwotna opowieść" : "Rozdział " + day;
+  document.getElementById("chapter-title").textContent = chapter ? chapter.title : "Za ostatnią stroną";
+  const scenes = chapterPhotos.filter(photo => photo.day === day);
+  const paragraphs = chapter ? chapter.paragraphs : [
+    "Pierwotna opowieść kończy się na rozdziale 21. Dalsze losy Julki i jej przyjaciół poznasz w bajkowej wersji kalendarza."
+  ];
+  const content = paragraphs.flatMap((text, index) => {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    if (isMirror) return [paragraph];
+    return [paragraph, ...scenes.filter(photo => photo.after === index + 1).map(photo => makeStoryPhoto(photo))];
+  });
+  // The manuscript has its own paragraph breaks. Keep its photos together after the text.
+  if (isMirror) content.push(...scenes.map(photo => makeStoryPhoto(photo, true)));
+  document.getElementById("chapter-text").replaceChildren(...content);
+  document.getElementById("read-fairy").hidden = Boolean(chapter);
+  const motif = document.getElementById("reader-motif");
+  motif.hidden = isMirror && (!chapter || scenes.length > 0);
+  if (!motif.hidden) motif.src = artFor(day);
+  document.getElementById("folio").textContent = String(day);
+}
+
+function storedEdition() {
+  try { return localStorage.getItem(editionKey) === "mirror" ? "mirror" : "fairy"; }
+  catch { return edition; }
+}
+
+function setEdition(next, save = true) {
+  edition = next;
+  const isMirror = edition === "mirror";
+  document.documentElement.dataset.edition = edition;
+  mirrorButtons.forEach(button => {
+    button.setAttribute("aria-pressed", String(isMirror));
+    button.title = isMirror ? "Wróć do bajki i jej ilustracji" : "Odkryj pierwotną opowieść i prawdziwe zdjęcia";
+  });
+  document.getElementById("edition-name").textContent = isMirror ? "Magiczne lustro · Pierwotna opowieść" : "Kalendarz adwentowy 2026 · Podgląd";
+  heroDescription.textContent = isMirror
+    ? "Tak zaczęła się historia prezentu dla Julki. Otwórz księgę, żeby przeczytać oryginalny tekst i obejrzeć zdjęcia z przygotowań."
+    : fairyDescription;
+  document.getElementById("entry-description").textContent = isMirror
+    ? "Włącz muzykę, aby wejść do pierwotnej opowieści."
+    : "Włącz muzykę, aby otworzyć Zimową Bibliotekę.";
+  if (save) {
+    try { localStorage.setItem(editionKey, edition); } catch { /* The edition still works in this tab. */ }
+  }
+  refresh();
+  if (reader.open && readingDay !== null) {
+    renderChapter(readingDay);
+    reader.scrollTop = 0;
+  }
+}
+
+mirrorButtons.forEach(button => button.addEventListener("click", () => {
+  setEdition(edition === "fairy" ? "mirror" : "fairy");
+}));
+document.getElementById("read-fairy").addEventListener("click", () => {
+  setEdition("fairy");
+  reader.querySelector("[data-mirror]").focus({preventScroll:true});
+});
+
 async function showChapter(day, button) {
   refresh();
   if (!willOpen(day)) {
@@ -126,20 +205,8 @@ async function showChapter(day, button) {
   const firstVisit = !opened.has(day);
   calendarSound.openBook(firstVisit);
   const bounds = button.getBoundingClientRect();
-  const date = document.getElementById("chapter-date");
-  date.dateTime = YEAR + "-12-" + String(day).padStart(2,"0");
-  date.textContent = day + " grudnia " + YEAR;
-  const chapter = storyChapters[day - 1];
-  document.getElementById("chapter-number").textContent = "Rozdział " + day;
-  document.getElementById("chapter-title").textContent = chapter.title;
-  const scenes = chapterPhotos.filter(photo => photo.day === day);
-  document.getElementById("chapter-text").replaceChildren(...chapter.paragraphs.flatMap((text, index) => {
-    const paragraph = document.createElement("p");
-    paragraph.textContent = text;
-    return [paragraph, ...scenes.filter(photo => photo.after === index + 1).map(makeStoryPhoto)];
-  }));
-  document.getElementById("reader-motif").src = artFor(day);
-  document.getElementById("folio").textContent = String(day);
+  readingDay = day;
+  renderChapter(day);
   notice.classList.remove("visible");
   reader.showModal();
   document.body.classList.add("modal-active");
@@ -200,6 +267,7 @@ document.querySelectorAll("[data-close]").forEach(button => {
 });
 [guide,reader].forEach(dialog => dialog.addEventListener("close", () => {
   if (dialog === reader) {
+    readingDay = null;
     stopReveal();
     calendarSound.closeBook();
   }
@@ -210,7 +278,10 @@ guide.addEventListener("click", event => {
   if (event.target === guide && (event.clientX < rect.left || event.clientX > rect.right ||
       event.clientY < rect.top || event.clientY > rect.bottom)) guide.close();
 });
-window.addEventListener("storage", refresh);
+window.addEventListener("storage", event => {
+  if (event.key === editionKey || event.key === null) setEdition(storedEdition(), false);
+  else refresh();
+});
 window.addEventListener("focus", refresh);
 window.addEventListener("pageshow", refresh);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
@@ -218,4 +289,5 @@ function updateClock() {
   refresh();
   setTimeout(updateClock,60000 - Date.now() % 60000 + 30);
 }
+setEdition(storedEdition(), false);
 updateClock();

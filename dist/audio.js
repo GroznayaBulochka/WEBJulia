@@ -9,6 +9,8 @@ const calendarSound = (() => {
   ];
   const music = new Audio();
   const paper = new Audio();
+  music.defaultPlaybackRate = 0.5;
+  music.playbackRate = music.defaultPlaybackRate;
   music.preload = "none";
   paper.preload = "none";
   paper.src = "assets/music/actions/book_open.mp3";
@@ -35,6 +37,7 @@ const calendarSound = (() => {
     if (!enabled || document.hidden) return false;
     const current = ++request;
     if (!music.getAttribute("src")) music.src = tracks[index];
+    music.playbackRate = music.defaultPlaybackRate;
     try {
       await music.play();
       return current === request && !music.paused && !document.hidden;

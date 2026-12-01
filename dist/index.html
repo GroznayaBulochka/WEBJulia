@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pl">
+<html lang="pl" data-edition="fairy">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="audio.js"></script>
   <script defer src="story.js"></script>
+  <script defer src="mirror-story.js"></script>
   <script defer src="photos.js"></script>
   <script defer src="calendar.js"></script>
 </head>
@@ -19,8 +20,11 @@
     <div class="entry-inner">
       <svg class="entry-book" aria-hidden="true"><use href="#brand-book"/></svg>
       <h1 id="entry-heading">Krzywe <em>okienko</em></h1>
-      <p>Włącz muzykę, aby otworzyć Zimową Bibliotekę.</p>
+      <p id="entry-description">Włącz muzykę, aby otworzyć Zimową Bibliotekę.</p>
+      <div class="edition-actions">
       <button id="enter-with-music" type="button" class="hero-button"><span aria-hidden="true">♫</span> Włącz muzykę i wejdź</button>
+      <button class="mirror-switch" type="button" data-mirror aria-pressed="false"><svg aria-hidden="true"><use href="#mirror"/></svg>Magiczne lustro</button>
+      </div>
       <span id="entry-status" role="status"></span>
       <noscript>Włącz JavaScript w przeglądarce, aby wejść do kalendarza.</noscript>
     </div>
@@ -33,6 +37,7 @@
     <symbol id="lock" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10" width="13" height="10.5" rx="2.5"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3m-3.5 4v2.6"/></g></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></symbol>
     <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 0 1.8 8.8 5.1-3.7-3.7 5.1L24 12l-8.8 1.8 3.7 5.1-5.1-3.7L12 24l-1.8-8.8-5.1 3.7 3.7-5.1L0 12l8.8-1.8-3.7-5.1 5.1 3.7Z"/></symbol>
+    <symbol id="mirror" viewBox="0 0 28 28"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><ellipse cx="12" cy="10" rx="7.5" ry="8.5" transform="rotate(-25 12 10)"/><path d="m15 18 2-1 4.5 6.7a1.5 1.5 0 0 1-2.6 1.4ZM8.1 9.5l4-3.2m-2.8 6.1 5-4"/><path d="M22 4v4m-2-2h4"/></g></symbol>
   </svg>
   <a class="skip" href="#ksiegi">Przejdź do ksiąg</a>
   <header id="poczatek">
@@ -49,10 +54,13 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-art" aria-hidden="true"></div>
       <div class="wrap hero-inner">
-        <div class="edition"><span></span><svg aria-hidden="true"><use href="#star"/></svg>Kalendarz adwentowy 2026 · Podgląd</div>
+        <div class="edition"><span></span><svg aria-hidden="true"><use href="#star"/></svg><b id="edition-name">Kalendarz adwentowy 2026 · Podgląd</b></div>
         <h1 id="hero-title" tabindex="-1">Krzywe <em>okienko</em></h1>
-        <p>Królowa Julia poprosiła o prezentownik. Łuczniczka i Złodziej zabrali się do pracy. Tylko kto zapali światło w ostatnim okienku?</p>
-        <a class="hero-button" href="#ksiegi"><svg aria-hidden="true"><use href="#book"/></svg>Zobacz księgi</a>
+        <p id="hero-description">Królowa Julia poprosiła o prezentownik. Łuczniczka i Złodziej zabrali się do pracy. Tylko kto zapali światło w ostatnim okienku?</p>
+        <div class="edition-actions">
+          <a class="hero-button" href="#ksiegi"><svg aria-hidden="true"><use href="#book"/></svg>Zobacz księgi</a>
+          <button class="mirror-switch" type="button" data-mirror aria-pressed="false"><svg aria-hidden="true"><use href="#mirror"/></svg>Magiczne lustro</button>
+        </div>
       </div>
     </section>
     <section class="collection" id="ksiegi" aria-labelledby="shelf-title">
@@ -77,6 +85,7 @@
     <h2 id="guide-title">Jak działa kalendarz?</h2>
     <p>W trybie podglądu możesz otworzyć wszystkie 24 księgi i wypróbować animację. Otwarcia testowe zapisują się osobno.</p>
     <ul class="guide-list">
+      <li><svg aria-hidden="true"><use href="#mirror"/></svg><div><strong>Magiczne lustro</strong><span>Przełącz całą bibliotekę, aby przeczytać pierwotną opowieść i obejrzeć prawdziwe zdjęcia. Kliknij ponownie, żeby wrócić do bajki.</span></div></li>
       <li><svg aria-hidden="true"><use href="#lock"/></svg><div><strong>Grudniowy kalendarz</strong><span>W grudniowej wersji każda księga odblokowuje się o północy czasu polskiego.</span></div></li>
       <li><svg aria-hidden="true"><use href="#star"/></svg><div><strong>Kolorowa okładka</strong><span>Księga jest już dostępna. Możesz nadrobić każdy wcześniejszy rozdział.</span></div></li>
       <li><svg aria-hidden="true"><use href="#book"/></svg><div><strong>Otwarta księga</strong><span>Wróć do rozdziału jednym kliknięciem. Ta przeglądarka zapamiętuje otwarte księgi.</span></div></li>
@@ -84,15 +93,19 @@
     <button class="hero-button" data-close type="button">Wróć do półki</button>
   </dialog>
   <dialog id="reader" aria-labelledby="chapter-title">
-    <div class="reader-inner">
-      <button class="reader-music sound-switch" type="button" data-music aria-label="Muzyka w tle" aria-pressed="false" title="Włącz muzykę"><span class="note" aria-hidden="true">♫</span> Muzyka</button>
+    <div class="reader-toolbar">
       <button class="reader-return" data-close type="button"><svg aria-hidden="true"><use href="#close"/></svg>Wróć do ksiąg</button>
+      <button class="mirror-switch" type="button" data-mirror aria-pressed="false"><svg aria-hidden="true"><use href="#mirror"/></svg>Magiczne lustro</button>
+      <button class="reader-music sound-switch" type="button" data-music aria-label="Muzyka w tle" aria-pressed="false" title="Włącz muzykę"><span class="note" aria-hidden="true">♫</span><span class="sound-label">Muzyka</span></button>
+    </div>
+    <div class="reader-inner">
       <article class="manuscript">
         <div class="small-heading"><span></span><b id="chapter-number"></b> · <time id="chapter-date"></time><span></span></div>
         <h2 id="chapter-title"></h2>
         <img class="reader-motif" id="reader-motif" alt="">
         <div class="rule-star" aria-hidden="true">✦</div>
         <div id="chapter-text" class="chapter-prose"></div>
+        <button id="read-fairy" class="hero-button" type="button" hidden>Przeczytaj bajkowy rozdział</button>
         <button class="chapter-end" data-close type="button">Odłóż księgę na półkę</button>
         <span class="folio" id="folio" aria-hidden="true"></span>
       </article>
